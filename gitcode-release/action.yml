@@ -1,5 +1,5 @@
 name: Tiller GitCode release
-description: Create or update one GitCode Release for an existing tag.
+description: 为已有标签创建或更新 GitCode Release。
 inputs:
   token:
     required: false

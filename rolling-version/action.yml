@@ -1,8 +1,8 @@
 name: Tiller rolling version
-description: Calculate a 0.days.hours.minutes version from a fixed epoch.
+description: 根据固定时间基准计算 0.天.时.分 格式的滚动版本。
 inputs:
   epoch:
-    description: Asia/Shanghai timestamp used as day zero.
+    description: 上海时区的时间基准，作为第 0 天。
     required: true
 outputs:
   version:

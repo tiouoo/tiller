@@ -1,5 +1,5 @@
 name: Tiller GitCode tag
-description: Push one tag to a GitCode repository.
+description: 向 GitCode 仓库推送一个标签。
 inputs:
   token:
     required: false

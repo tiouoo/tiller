@@ -1,5 +1,5 @@
 name: Tiller CNB tag
-description: Push one tag to a CNB repository.
+description: 向 CNB 仓库推送一个标签。
 inputs:
   token:
     required: false

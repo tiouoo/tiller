@@ -1,24 +1,24 @@
 name: Tiller changelog
-description: Generate a Markdown changelog between explicit refs or the latest stable tag.
+description: 根据指定引用或最新稳定标签生成 Markdown 变更日志。
 inputs:
   base-ref:
-    description: Base ref, auto for the latest stable tag, or none for initial history.
+    description: 基准引用，auto 表示最新稳定标签，none 表示初始历史。
     required: false
     default: auto
   head-ref:
-    description: Commit to describe, independent of the current checkout.
+    description: 变更范围的终点提交，与当前检出位置无关。
     required: false
     default: HEAD
   initial-history:
-    description: Use recent (20 commits) or all when there is no base ref.
+    description: 没有基准引用时使用 recent（最近 20 条）或 all（全部历史）。
     required: false
     default: recent
   output:
-    description: Output Markdown file.
+    description: Markdown 输出文件。
     required: false
     default: RELEASE_CHANGELOG.md
   empty-message:
-    description: Text written when the selected range has no commits.
+    description: 选定范围内没有提交时写入的文本。
     required: false
     default: No changes since the previous stable release.
 outputs:

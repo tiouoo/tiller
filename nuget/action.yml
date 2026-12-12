@@ -1,5 +1,5 @@
 name: Tiller NuGet push
-description: Push pre-built NuGet packages to a package source.
+description: 将已构建的 NuGet 包推送到包源。
 inputs:
   api-key:
     required: true

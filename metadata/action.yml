@@ -1,5 +1,5 @@
 name: Tiller metadata
-description: Format caller-provided values as release metadata JSON.
+description: 将调用方提供的值整理为发布元数据 JSON。
 inputs:
   type:
     required: true

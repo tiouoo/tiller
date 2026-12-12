@@ -1,38 +1,22 @@
 # Tiller
 
-Tiller provides small, single-purpose GitHub composite actions. The calling repository keeps checkout, tag creation, packaging, release ordering, and project-specific commands visible in its own workflow.
+Tiller 提供轻量、单一职责的 GitHub Actions，帮助工作流处理版本计算、发布元数据、变更日志，以及向 CNB、GitCode、NuGet 和 AUR 发布内容。
 
-## Atomic actions
+## Actions
 
-| Action | One responsibility |
+| Action | 功能 |
 | --- | --- |
-| `tiouoo/tiller/version@v2` | Calculate the next stable version |
-| `tiouoo/tiller/rolling-version@v2` | Calculate a time-based build version |
-| `tiouoo/tiller/metadata@v2` | Format supplied values as metadata JSON |
-| `tiouoo/tiller/changelog@v2` | Write one changelog file |
-| `tiouoo/tiller/nuget@v2` | Push already-built NuGet packages |
-| `tiouoo/tiller/cnb-tag@v2` | Push one tag to CNB |
-| `tiouoo/tiller/cnb-release@v2` | Create or replace one CNB Release |
-| `tiouoo/tiller/gitcode-tag@v2` | Push one tag to GitCode |
-| `tiouoo/tiller/gitcode-release@v2` | Create or update one GitCode Release |
-| `tiouoo/tiller/aur@v2` (unreleased) | Validate and publish one rendered AUR package |
+| `tiouoo/tiller/version@v2` | 根据稳定版本标签计算下一个版本 |
+| `tiouoo/tiller/rolling-version@v2` | 根据指定时间基准计算滚动版本 |
+| `tiouoo/tiller/metadata@v2` | 将输入整理为发布元数据 JSON |
+| `tiouoo/tiller/changelog@v2` | 根据 Git 提交生成 Markdown 变更日志 |
+| `tiouoo/tiller/nuget@v2` | 推送已构建的 NuGet 包 |
+| `tiouoo/tiller/cnb-tag@v2` | 向 CNB 推送标签 |
+| `tiouoo/tiller/cnb-release@v2` | 创建或更新 CNB Release |
+| `tiouoo/tiller/gitcode-tag@v2` | 向 GitCode 推送标签 |
+| `tiouoo/tiller/gitcode-release@v2` | 创建或更新 GitCode Release |
+| `tiouoo/tiller/aur@v2` | 校验并发布已准备好的 AUR 包 |
 
-There is intentionally no reusable workflow that calculates a version, builds packages, creates tags, publishes packages, and mirrors releases in one hidden call.
+使用 `@v2` 跟随兼容的 v2 更新，也可以固定到不可变版本标签，例如 `@v2.0.0`。
 
-## Stable version rule
-
-With no stable tag, `version` returns `1.0.0`. Patch versions run from 0 through 9 and then increment the unbounded minor component: `1.0.9 -> 1.1.0` and `1.9.9 -> 1.10.0`. The major component changes only through an explicit input. After explicitly publishing `2.0.0`, the next automatic version is `2.0.1`.
-
-The version action only calculates `version`, `tag`, and `previous-tag`. Creating and pushing the tag remains an explicit step in the caller. The NuGet action only pushes packages that the caller has already built and authenticated.
-
-Use the moving `v2` tag for compatible v2 updates, or pin an immutable release such as `v2.0.0`.
-
-## Additional options (unreleased)
-
-`version` accepts `minor-limit: '9'` for Portal-compatible decimal carry (`1.9.9 -> 2.0.0`). Its default remains `0` (unbounded minor). Explicit versions must not already exist and must use canonical numeric components without leading zeroes.
-
-`changelog` accepts `base-ref` (`auto`, an explicit tag/ref, or `none`), `head-ref` (default `HEAD`), and `initial-history` (`recent` or `all`). Supply the previous tag calculated **before** creating a stable tag, so the new release does not generate an empty changelog against itself. Invalid refs fail the action.
-
-`aur` requires an Arch Linux environment with `base-devel`, `git` and `openssh`. The caller renders a directory with `PKGBUILD` and local source files, then passes `package-directory`, `package-name`, `ssh-private-key`, `username` and `commit-message`. The action builds the package with `makepkg`, generates `.SRCINFO`, and commits/pushes only recipe files to that AUR package's `master`. Download URLs, channel names, checksum policy and project packaging stay in the caller. It removes its temporary SSH key on exit.
-
-Run version validation with `bash tests/version.sh` and `bash tests/rolling-version.sh`.
+各 Action 的输入参数、版本规则和工作流示例见[使用说明](docs/使用说明.md)。

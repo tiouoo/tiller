@@ -1,5 +1,5 @@
 name: Tiller CNB release
-description: Create or replace one CNB Release for an existing tag.
+description: 为已有标签创建或替换 CNB Release。
 inputs:
   token:
     required: false

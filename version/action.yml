@@ -1,12 +1,12 @@
 name: Tiller version
-description: Calculate the next stable version from vX.Y.Z tags.
+description: 根据 vX.Y.Z 标签计算下一个稳定版本。
 inputs:
   version:
-    description: Optional explicit X.Y.Z version.
+    description: 可选的显式 X.Y.Z 版本号。
     required: false
     default: ""
   minor-limit:
-    description: Carry minor into major above this value; 0 keeps minor unbounded.
+    description: 次版本号超过此值时进位到主版本号，0 表示次版本号不设上限。
     required: false
     default: "0"
 outputs:
