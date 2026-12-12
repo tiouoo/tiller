@@ -6,16 +6,17 @@ Tiller 提供轻量、单一职责的 GitHub Actions，帮助工作流处理版�
 
 | Action | 功能 |
 | --- | --- |
-| `tiouoo/tiller/version@v2` | 根据稳定版本标签计算下一个版本 |
-| `tiouoo/tiller/rolling-version@v2` | 根据指定时间基准计算滚动版本 |
-| `tiouoo/tiller/metadata@v2` | 将输入整理为发布元数据 JSON |
-| `tiouoo/tiller/changelog@v2` | 根据 Git 提交生成 Markdown 变更日志 |
-| `tiouoo/tiller/nuget@v2` | 推送已构建的 NuGet 包 |
-| `tiouoo/tiller/cnb-tag@v2` | 向 CNB 推送标签 |
-| `tiouoo/tiller/cnb-release@v2` | 创建或更新 CNB Release |
-| `tiouoo/tiller/gitcode-tag@v2` | 向 GitCode 推送标签 |
-| `tiouoo/tiller/gitcode-release@v2` | 创建或更新 GitCode Release |
-| `tiouoo/tiller/aur@v2` | 校验并发布已准备好的 AUR 包 |
+| `tiouoo/tiller/version@v...` | 根据稳定版本标签计算下一个版本 |
+| `tiouoo/tiller/rolling-version@v...` | 根据指定时间基准计算滚动版本 |
+| `tiouoo/tiller/metadata@v...` | 将输入整理为发布元数据 JSON |
+| `tiouoo/tiller/changelog@v...` | 根据 Git 提交生成 Markdown 变更日志 |
+| `tiouoo/tiller/skip-ci@v...` | 根据提交说明中的 `[skip-ci]` 标记判断是否运行后续任务 |
+| `tiouoo/tiller/nuget@v...` | 推送已构建的 NuGet 包 |
+| `tiouoo/tiller/cnb-tag@v...` | 向 CNB 推送标签 |
+| `tiouoo/tiller/cnb-release@v...` | 创建或更新 CNB Release |
+| `tiouoo/tiller/gitcode-tag@v...` | 向 GitCode 推送标签 |
+| `tiouoo/tiller/gitcode-release@v...` | 创建或更新 GitCode Release |
+| `tiouoo/tiller/aur@v...` | 校验并发布已准备好的 AUR 包 |
 
 使用 `@v2` 跟随兼容的 v2 更新，也可以固定到不可变版本标签，例如 `@v2.0.0`。
 

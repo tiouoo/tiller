@@ -1,0 +1,19 @@
+name: Tiller skip CI check
+description: 检查提交说明中的 [skip-ci] 标记并输出是否执行后续任务。
+inputs:
+  commit-message:
+    description: 要检查的完整提交说明。
+    required: false
+    default: ''
+outputs:
+  should-run:
+    description: 提交说明不含 [skip-ci] 时为 true。
+    value: ${{ steps.check.outputs.should-run }}
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        TILLER_SKIP_CI_COMMIT_MESSAGE: ${{ inputs['commit-message'] }}
+      run: bash "$GITHUB_ACTION_PATH/../scripts/skip-ci.sh"

@@ -18,7 +18,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check_skip_ci:
+    runs-on: ubuntu-latest
+    outputs:
+      should-run: ${{ steps.skip_ci.outputs.should-run }}
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - id: skip_ci
+        uses: ./skip-ci
+        with:
+          commit-message: ${{ github.event.head_commit.message || '' }}
+
   release:
+    needs: check_skip_ci
+    if: needs.check_skip_ci.outputs.should-run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: 检出完整仓库历史
